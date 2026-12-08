@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Untuk Kamu, yang Sangat Berharga</title>
+  <title>Buat Uciii</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Cormorant Garamond (Serif Puitis) & Plus Jakarta Sans (Sans-serif Lembut) -->
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -100,7 +100,7 @@
       transform: translateY(0);
     }
 
-    /* Efek 3D Flip Card untuk Bagian "Hal-Hal yang Perlu Kamu Ingat" */
+    /* Efek 3D Flip Card */
     .flip-card {
       perspective: 1200px;
       touch-action: manipulation;
@@ -204,6 +204,32 @@
       height: 10px;
     }
 
+    /* Loading Screen Berbentuk Love yang Terisi */
+    .heart-loader-svg {
+      filter: drop-shadow(0 0 22px rgba(216, 162, 156, 0.35));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes heartWaveSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-60px); }
+    }
+
+    .heart-wave {
+      animation: heartWaveSlide 1.8s linear infinite;
+    }
+
+    @keyframes heartBeatDone {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.12); }
+      65% { transform: scale(0.98); }
+      100% { transform: scale(1.04); }
+    }
+
+    .heart-done {
+      animation: heartBeatDone 0.6s ease-out forwards;
+    }
+
     /* Transisi teks pengingat */
     .quote-transition {
       transition: opacity 0.45s ease, transform 0.45s ease;
@@ -249,6 +275,65 @@
   </div>
 
   <!-- =========================================================
+       LOADING SCREEN BERBENTUK LOVE YANG TERISI
+  ========================================================== -->
+  <div
+    id="loading-screen"
+    class="fixed inset-0 z-[60] min-h-[100dvh] flex flex-col items-center justify-center px-6 text-center bg-midnight transition-opacity duration-700 ease-out"
+    style="padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);"
+  >
+    <div class="flex flex-col items-center space-y-5">
+      <svg
+        id="heart-loader-svg"
+        class="heart-loader-svg w-28 h-28 sm:w-32 sm:h-32"
+        viewBox="0 0 120 110"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="heartFillGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#D8A29C" />
+            <stop offset="100%" stop-color="#E3B786" />
+          </linearGradient>
+          <clipPath id="heartClip">
+            <path d="M60 100 C60 100 12 68 12 36 C12 19 25 8 40 8 C50 8 56 14 60 21 C64 14 70 8 80 8 C95 8 108 19 108 36 C108 68 60 100 60 100 Z" />
+          </clipPath>
+        </defs>
+
+        <!-- Latar Belakang Love Samar -->
+        <path
+          d="M60 100 C60 100 12 68 12 36 C12 19 25 8 40 8 C50 8 56 14 60 21 C64 14 70 8 80 8 C95 8 108 19 108 36 C108 68 60 100 60 100 Z"
+          fill="rgba(216, 162, 156, 0.08)"
+        />
+
+        <!-- Isi Love yang Naik Pelan Pelan -->
+        <g clip-path="url(#heartClip)">
+          <g id="heart-fill-group" transform="translate(0, 104)">
+            <path
+              class="heart-wave"
+              d="M0 6 Q 15 0 30 6 T 60 6 T 90 6 T 120 6 T 150 6 T 180 6 V 120 H 0 Z"
+              fill="url(#heartFillGrad)"
+            />
+          </g>
+        </g>
+
+        <!-- Garis Luar Love -->
+        <path
+          d="M60 100 C60 100 12 68 12 36 C12 19 25 8 40 8 C50 8 56 14 60 21 C64 14 70 8 80 8 C95 8 108 19 108 36 C108 68 60 100 60 100 Z"
+          stroke="rgba(227, 183, 134, 0.6)"
+          stroke-width="2.4"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <div class="space-y-1.5">
+        <p id="loading-percent" class="font-serif text-2xl sm:text-3xl text-ivory tracking-wide">0%</p>
+        <p class="text-xs sm:text-sm text-mutedText font-light">bentarrr yaaa sayangggg..</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
        LAYAR PEMBUKA (OPENING SCREEN)
   ========================================================== -->
   <div
@@ -259,15 +344,15 @@
     <div class="w-full max-w-xl lg:max-w-2xl mx-auto space-y-6 sm:space-y-8">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amberWarm/20 bg-charcoal/60 text-[11px] sm:text-xs tracking-[0.2em] uppercase text-amberWarm/90">
         <span class="w-1.5 h-1.5 rounded-full bg-amberWarm animate-pulse"></span>
-        Sebuah Pesan Kecil
+        pesan kecil buat uciii
       </div>
 
       <h1 class="font-serif fluid-opening-title text-ivory font-normal">
-        Untuk kamu, yang kadang lupa betapa berharganya dirimu.
+        Buat Uciii, yang kadang suka lupaaa seberapa berharganya kamu buat akuuu.
       </h1>
 
       <p class="fluid-body text-mutedText font-light max-w-md lg:max-w-lg mx-auto">
-        Tarik napas pelan-pelan. Tidak perlu terburu-buru. Aku membuat ruang kecil ini khusus untukmu.
+        tarik napas pelan pelannn dulu yaaa sayangggg.. gausah buru buruuu. aku bikin iniii khusus buat kamu bacaaa.
       </p>
 
       <div class="pt-3 sm:pt-4">
@@ -276,7 +361,7 @@
           type="button"
           class="group relative inline-flex items-center justify-center gap-3 min-h-[52px] w-full sm:w-auto px-8 sm:px-10 py-4 rounded-full bg-gradient-to-r from-amberWarm/20 to-roseGold/20 border border-amberWarm/40 text-ivory text-sm sm:text-base tracking-wide hover:border-amberWarm/80 hover:from-amberWarm/30 hover:to-roseGold/30 active:scale-[0.98] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-amberWarm/40"
         >
-          <span>Buka Pelan-pelan</span>
+          <span>Buka Pelan Pelannn</span>
           <svg
             class="w-4 h-4 text-amberWarm transition-transform duration-500 group-hover:translate-x-1"
             fill="none"
@@ -297,7 +382,7 @@
     type="button"
     aria-label="Putar atau jeda musik"
     style="top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right));"
-    class="fixed z-40 hidden items-center justify-center gap-2.5 min-w-[44px] min-h-[44px] px-3.5 sm:px-4 py-2 rounded-full glass-card text-xs text-ivory/90 hover:border-amberWarm/50 active:scale-95 transition-all duration-300"
+    class="fixed z-[55] hidden items-center justify-center gap-2.5 min-w-[44px] min-h-[44px] px-3.5 sm:px-4 py-2 rounded-full glass-card text-xs text-ivory/90 hover:border-amberWarm/50 active:scale-95 transition-all duration-300"
   >
     <span id="audio-icon" class="flex items-center justify-center text-amberWarm">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -319,16 +404,15 @@
       class="min-h-[85svh] lg:min-h-[90vh] flex flex-col items-center justify-center px-5 sm:px-8 lg:px-12 pb-14 text-center"
       style="padding-top: calc(5.5rem + env(safe-area-inset-top));"
     >
-      <div class="max-w-2xl lg:max-w-3xl mx-auto space-y-5 sm:space-y-6 reveal">
+      <div class="max-w-2xl lg:max-w-3xl mx-auto space-y-6 sm:space-y-7 reveal">
         <p class="text-[11px] sm:text-xs lg:text-sm uppercase tracking-[0.25em] text-amberWarm/80">
-          Untuk Kamu, di Sini dan Sekarang
+          buat kamuuu, uciii
         </p>
         <h2 class="font-serif fluid-hero-title text-ivory font-normal">
-          Kamu jauh lebih hebat dan lebih pantas dicintai daripada yang sering kamu kira.
+          Kamu jauh lebih hebattt dan lebih pantes di cintai daripada yang sering kamu pikirinnn, sayangggg.
         </h2>
-        <div class="w-16 sm:w-20 h-px bg-gradient-to-r from-transparent via-amberWarm/60 to-transparent mx-auto my-5"></div>
-        <p class="text-mutedText fluid-body font-light max-w-lg lg:max-w-xl mx-auto">
-          Gulir pelan-pelan ke bawah, ya. Ada beberapa hal yang ingin aku sampaikan supaya hatimu terasa sedikit lebih tenang hari ini.
+        <p class="text-mutedText fluid-body font-light max-w-lg lg:max-w-xl mx-auto pt-2">
+          scroll pelan pelannn ke bawah yaaa.. ada beberapa hal yang pengen bangettt aku sampein biar hati kamu agak tenanggg hari iniii.
         </p>
       </div>
 
@@ -341,27 +425,27 @@
     </header>
 
     <!-- =========================================================
-         BAGIAN 1: AKU TAHU APA YANG SERING KAMU RASAKAN
+         BAGIAN 1: AKU TAU KOKK APA YANG SERING KAMU RASAIN
     ========================================================== -->
     <section class="py-14 sm:py-20 lg:py-28 px-5 sm:px-8">
       <div class="max-w-2xl lg:max-w-3xl mx-auto">
         <div class="glass-card rounded-3xl p-6 sm:p-10 lg:p-14 space-y-5 sm:space-y-6 reveal">
           <span class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-roseGold/90 block">
-            Bagian Pertama
+            yang pertamaaa
           </span>
           <h3 class="font-serif fluid-section-title text-ivory font-normal">
-            Aku Tahu Apa yang Sering Kamu Rasakan
+            Aku Tau Kokk Apa yang Sering Kamu Rasainnn
           </h3>
 
           <div class="space-y-4 sm:space-y-5 text-ivory/85 fluid-body font-light">
             <p>
-              Aku juga tahu, kadang ada rasa takut yang muncul tiba-tiba—takut suatu hari nanti aku akan lelah, berubah pikiran, atau pergi meninggalkanmu begitu saja.
+              Aku tau bangettt, kadang suka ada rasa takut yang dateng tiba tibaaa di kepala kamu. takut suatu hari nanti aku bakal capekkk, berubah pikirannn, atau pergi ninggalin kamu gitu ajaaa.
             </p>
             <p class="text-amberWarm/95 font-normal italic font-serif text-xl sm:text-2xl lg:text-[1.65rem] leading-snug pt-2">
-              "Kamu tidak perlu menyembunyikan rasa takut itu sendirian lagi."
+              "kamu gaperlu nyimpen rasa takut itu sendiriannn lagi yaaa sayangggg."
             </p>
             <p>
-              Aku melihatmu. Aku melihat usahamu, kebaikanmu, bahkan sisi rapuhmu yang selama ini kamu anggap sebagai kekurangan. Dan sejujurnya, tidak ada satu pun dari itu yang pernah membuat rasa cintaku berkurang.
+              Aku liat kamu kokk. aku liat usaha kamuuu, baiknya kamuuu, sampe sisi rapuh kamu yang selama ini sering kamu anggep kekurangan. dan jujur yaaa, gak ada satu pun dari itu yang pernah bikin rasa sayangku ke uciii berkurang sedikit punnn.
             </p>
           </div>
         </div>
@@ -369,19 +453,19 @@
     </section>
 
     <!-- =========================================================
-         BAGIAN 2: HAL-HAL YANG PERLU KAMU INGAT (KARTU INTERAKTIF)
+         BAGIAN 2: HAL HAL YANG HARUS KAMU INGET (KARTU INTERAKTIF)
     ========================================================== -->
     <section class="py-14 sm:py-20 lg:py-28 px-5 sm:px-8">
       <div class="max-w-5xl lg:max-w-6xl mx-auto">
         <div class="text-center max-w-xl mx-auto mb-10 sm:mb-14 lg:mb-16 space-y-3 reveal">
           <span class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-amberWarm/85 block">
-            Bagian Kedua
+            yang keduaaa
           </span>
           <h3 class="font-serif fluid-section-title text-ivory font-normal">
-            Hal-Hal yang Perlu Kamu Ingat
+            Hal Hal yang Harus Uciii Ingettt
           </h3>
           <p class="text-sm sm:text-base text-mutedText font-light">
-            Ketuk atau klik setiap kartu di bawah ini satu per satu untuk membaliknya.
+            pencet ajaaa kartunya satu satu buat liat isinya yaaa
           </p>
         </div>
 
@@ -393,19 +477,19 @@
     </section>
 
     <!-- =========================================================
-         BAGIAN 3: SURAT KECIL UNTUKMU
+         BAGIAN 3: SURAT KECIL BUAT UCIII
     ========================================================== -->
     <section class="py-14 sm:py-20 lg:py-28 px-5 sm:px-8">
       <div class="max-w-2xl lg:max-w-3xl mx-auto reveal">
         <div class="relative glass-card rounded-3xl p-6 sm:p-10 lg:p-14 border border-amberWarm/20">
-          <!-- Aksen Garis Atas Surat -->
-          <div class="flex items-center justify-between gap-4 border-b border-ivory/10 pb-5 sm:pb-6 mb-6 sm:mb-8">
+          <!-- Header Surat (Tanpa Garis Horizontal) -->
+          <div class="flex items-center justify-between gap-4 mb-7 sm:mb-9">
             <div>
               <span class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-amberWarm/80 block mb-1">
-                Bagian Ketiga
+                yang ketigaaa
               </span>
               <h3 class="font-serif fluid-section-title text-ivory font-normal">
-                Surat Kecil Untukmu
+                Surat Kecil Buat Uciii
               </h3>
             </div>
             <div class="shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-amberWarm/10 border border-amberWarm/25 flex items-center justify-center text-amberWarm">
@@ -418,55 +502,55 @@
           <!-- Isi Surat -->
           <div class="space-y-4 sm:space-y-5 text-ivory/90 fluid-body font-light">
             <p class="font-serif italic text-xl sm:text-2xl text-amberWarm/95">
-              Hai kamu,
+              Haiii sayangggg,
             </p>
             <p>
-              Kalau ada satu hal yang benar-benar ingin aku tanamkan dalam hatimu, itu adalah ini: <strong class="font-medium text-ivory">kamu sangat, amat pantas mendapatkan cintaku.</strong> Bukan karena kamu sempurna, dan bukan karena kamu tidak pernah salah. Tapi karena kamu adalah kamu—dengan segala hangatmu, ketulusanmu, dan caramu bertahan sampai hari ini.
+              Kalo ada satu hal yang bener bener pengen aku tanemin di hati kamuuu, itu cuma iniii: <strong class="font-medium text-ivory">kamu amat sangat berhargaaa dan pantes dapetin semua cintakuuu.</strong> bukan karna kamu sempurna, dan bukan karna kamu gapernah salahh. tapi karna kamu ya kamuuu, uciii, dengan segala hangatnya kamuuu, tulusnya kamuuu, dan cara kamu bertahan sampe hari iniii.
             </p>
             <p>
-              Aku tidak sedang mencari seseorang yang tanpa celah. Aku mencari seseorang yang bisa aku genggam tangannya, aku dengar ceritanya, dan aku temani bertumbuh setiap hari. Dan orang itu adalah kamu.
+              Aku gak lagi nyari orang yang tanpa celah kokk. aku nyari seseorang yang bisa aku genggam tangannyaaa, aku dengerin ceritanyaaa, dan aku temenin tumbuh tiap hariii. dan orang itu kamuuu.
             </p>
             <p>
-              Tolong berhenti merasa kamu kurang pantas untukku. Kamu tidak pernah menjadi beban, dan kekuranganku pun sama banyaknya dengan kekuranganmu. Kita sama-sama manusia yang sedang belajar, dan aku ingin belajar itu bersamamu—bukan dengan orang lain.
+              Tolong berhenti ngerasa kalo kamu kurang pantes buat aku yaaa.. kamu gak pernah jadi bebannn, dan kekuranganku juga sama banyaknya kokk sama kekurangan kamu. kita sama sama manusia yang lagi belajarrr, dan aku pengen belajar itu bareng uciii, bukan sama orang lainnn.
             </p>
             <p>
-              Mencintaimu bukan sesuatu yang terpaksa, bukan pula sesuatu yang rapuh. Mencintaimu adalah pilihan yang aku buat dengan sadar, setiap hari, dengan sepenuh hati. Jadi, jangan takut ditinggalkan lagi, ya. Aku di sini.
+              Mencintai kamu bukan sesuatu yang kepaksaaa, bukan juga sesuatu yang gampang goyahh. sayang sama kamu itu pilihan yang aku buat sadar tiap hariii, benerannn sepenuh hatiii. jadi jangan takut di tinggalin lagi yaaa sayangggg. aku disiniii.
             </p>
           </div>
 
-          <div class="mt-8 sm:mt-10 pt-6 border-t border-ivory/10 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-mutedText">
-            <span>Ditulis dengan sepenuh hati</span>
-            <span class="font-serif italic text-lg sm:text-xl text-roseGold">Selalu untukmu</span>
+          <div class="mt-9 sm:mt-11 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-mutedText">
+            <span>dari akuuu, yang selalu sayang kamuuu</span>
+            <span class="font-serif italic text-lg sm:text-xl text-roseGold">buat uciii</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         BAGIAN 4: KALAU SUATU SAAT KAMU RAGU LAGI... (INTERAKTIF)
+         BAGIAN 4: KALO SUATU SAAT KAMU RAGU LAGI (INTERAKTIF)
     ========================================================== -->
     <section class="py-14 sm:py-20 lg:py-28 px-5 sm:px-8">
       <div class="max-w-2xl lg:max-w-3xl mx-auto text-center space-y-8 sm:space-y-10 reveal">
         <div class="space-y-3">
           <span class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-roseGold/90 block">
-            Bagian Keempat
+            yang terakhirrr
           </span>
           <h3 class="font-serif fluid-section-title text-ivory font-normal">
-            Kalau Suatu Saat Kamu Ragu Lagi...
+            Kalo Suatu Saat Kamu Ragu Lagiii..
           </h3>
           <p class="text-sm sm:text-base text-mutedText font-light max-w-md mx-auto leading-relaxed">
-            Kapan pun pikiran buruk itu datang lagi, buka halaman ini dan ambil satu pengingat kecil dari aku.
+            kapan pun pikiran buruk itu dateng lagiii, buka ajaaa halaman ini terus ambil satu pengingat kecil dari aku yaaa
           </p>
         </div>
 
-        <!-- Kotak / Toples Pengingat -->
+        <!-- Kotak Pengingat -->
         <div class="glass-card rounded-3xl p-6 sm:p-10 lg:p-12 space-y-7 sm:space-y-8">
           <div class="min-h-[115px] sm:min-h-[135px] flex items-center justify-center px-1 sm:px-4">
             <p
               id="reminder-text"
               class="quote-transition font-serif italic fluid-quote text-ivory"
             >
-              "Klik tombol di bawah ini untuk mengambil satu pengingat hangat."
+              "pencet tombol di bawah buat ambil satu pengingat dari aku yaaa sayangggg"
             </p>
           </div>
 
@@ -486,21 +570,21 @@
               type="button"
               class="w-full sm:w-auto min-h-[48px] px-7 sm:px-8 py-3.5 rounded-full bg-roseGold/15 border border-roseGold/40 text-ivory text-sm sm:text-base font-medium hover:bg-roseGold/25 hover:border-roseGold active:scale-[0.98] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-roseGold/40 flex items-center justify-center gap-2"
             >
-              <span>Kirim Peluk Hangat</span>
+              <span>Kirim Peluk Hangattt</span>
               <svg class="w-4 h-4 text-roseGold" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" />
               </svg>
             </button>
           </div>
 
-          <!-- Pesan Balasan Peluk Hangat (Muncul lembut di dalam halaman, tanpa alert) -->
+          <!-- Pesan Balasan Peluk Hangat -->
           <div
             id="hug-message"
             class="opacity-0 max-h-0 overflow-hidden transition-all duration-700 ease-out"
           >
-            <div class="pt-4 border-t border-ivory/10">
+            <div class="pt-3">
               <p class="text-sm sm:text-base text-roseGold font-light">
-                Pelukan hangat sudah terkirim. Pejamkan mata sebentar, tarik napas, dan ingat: kamu aman di sini, bersamaku.
+                pelukan hangat udah terkirimmm yaaa sayangggg.. merem bentarrr, tarik napas pelannn, terus inget kalo uciii aman disiniii bareng akuuu.
               </p>
             </div>
           </div>
@@ -516,19 +600,18 @@
       style="padding-bottom: calc(5rem + env(safe-area-inset-bottom));"
     >
       <div class="max-w-xl lg:max-w-2xl mx-auto space-y-5 sm:space-y-6 reveal">
-        <div class="w-12 sm:w-16 h-px bg-gradient-to-r from-transparent via-amberWarm/60 to-transparent mx-auto"></div>
         <h3 class="font-serif fluid-section-title text-ivory font-normal">
-          Kamu pantas dicintai. Kamu cukup. Dan aku di sini, tetap memilihmu.
+          Kamu pantes di cintai, Uciii. Kamu cukuppp. Dan aku disiniii, tetep milih kamuuu.
         </h3>
-        <p class="text-sm sm:text-base text-mutedText font-light pt-3">
-          Dari seseorang yang sangat mencintaimu
+        <p class="text-sm sm:text-base text-mutedText font-light pt-2">
+          dari orang yang amat sangat sayanggg sama uciii
         </p>
       </div>
     </footer>
   </main>
 
   <!-- =========================================================
-       JAVASCRIPT: PARTIKEL CAHAYA, AUDIO MP3, KARTU & INTERAKSI
+       JAVASCRIPT: LOADING LOVE, PARTIKEL, AUDIO MP3 & INTERAKSI
   ========================================================== -->
   <script>
     (function () {
@@ -540,49 +623,49 @@
       const affirmationCards = [
         {
           number: '01',
-          frontTitle: 'Tentang Hebatnya Kamu',
-          backText: 'Kamu hebat, bahkan di hari-hari ketika kamu merasa tidak melakukan apa-apa. Bertahan dan tetap menjadi orang baik seperti sekarang saja sudah luar biasa.'
+          frontTitle: 'Tentang Hebatnya Kamuuu',
+          backText: 'kamu itu hebat bangettt, bahkan di hari hari pas kamu ngerasa gak ngelakuin apa apaaa. bisa bertahan dan tetep jadi orang baik kayak sekarang aja udah luar biasaaa banget buat akuuu.'
         },
         {
           number: '02',
-          frontTitle: 'Tentang Kekuranganmu',
-          backText: 'Kekuranganmu tidak pernah mengurangi rasa cintaku sedikit pun. Justru dari semua sisimu yang apa adanya itulah aku jatuh cinta.'
+          frontTitle: 'Tentang Kekurangan Kamuuu',
+          backText: 'kekurangan kamu gak pernah ngurangin rasa sayangku sedikit punnn, uciii. justru dari semua sisi kamu yang apa adanya itu lahhh aku bisa jatuh cinta sedalam iniii.'
         },
         {
           number: '03',
-          frontTitle: 'Tentang Pantas Dicintai',
-          backText: 'Kamu sangat, amat pantas dicintai dengan tulus, dihargai, dan diperlakukan dengan lembut. Jangan pernah meragukan itu lagi.'
+          frontTitle: 'Uciii Pantes Di Cintai',
+          backText: 'kamu amat sangat pantes buat di cintai dengan tulusss, di hargainnn, dan di jagain baik baikkk. jangan pernah raguin itu lagi yaaa sayangggg.'
         },
         {
           number: '04',
-          frontTitle: 'Tentang Rasa Takutmu',
-          backText: 'Aku tahu kamu takut ditinggalkan. Tapi aku tidak ke mana-mana. Kita hadapi hari-hari sulit pelan-pelan, tetap saling menggenggam.'
+          frontTitle: 'Tentang Rasa Takut Kamuuu',
+          backText: 'aku tau kamu takut di tinggalinnn. tapi aku gak bakal kemana manaaa kokk. kita lewatin hari hari beratnya pelan pelannn bareng, tetep saling pegangannn.'
         },
         {
           number: '05',
-          frontTitle: 'Tentang Mencintaimu',
-          backText: 'Mencintaimu bukan hal yang berat. Mencintaimu adalah hal paling tulus dan paling membahagiakan yang pernah aku jalani.'
+          frontTitle: 'Tentang Sayang Sama Uciii',
+          backText: 'nyayangin kamu bukan hal yang berattt buat aku. malah nyayangin kamu itu hal paling tulusss dan paling bikin bahagiaaa yang pernah aku jalaninnn.'
         },
         {
           number: '06',
-          frontTitle: 'Tentang Kamu yang Cukup',
-          backText: 'Kamu tidak perlu berubah menjadi orang lain agar layak dicintai. Versi dirimu yang sekarang sudah lebih dari cukup untukku.'
+          frontTitle: 'Kamu Udah Cukuppp Banget',
+          backText: 'kamu gak perlu berubah jadi orang lain biar keliatan layak di cintaiii. versi diri kamu yang sekarang udah lebih dari cukuppp buat akuuu.'
         }
       ];
 
       const reminders = [
-        'Kamu pantas dicintai tanpa harus merasa sempurna lebih dulu.',
-        'Hari ini, besok, dan seterusnya, perasaanku padamu tetap sama hangatnya.',
-        'Kalau kepalamu mulai berisik dengan rasa ragu, ingat saja: aku memilihmu dengan sadar.',
-        'Kamu bukan beban. Kamu adalah rumah yang selalu ingin aku tuju.',
-        'Tidak apa-apa kalau kadang merasa lelah. Istirahatlah, aku tetap di sampingmu.',
-        'Kamu jauh lebih berharga daripada semua ketakutan yang ada di pikiranmu.',
-        'Aku mencintaimu bukan hanya saat kamu kuat, tapi juga saat kamu sedang rapuh.',
-        'Kamu sudah berjuang sejauh ini, dan aku sangat bangga padamu.',
-        'Tidak ada yang perlu kamu buktikan lagi. Kamu sudah cukup, apa adanya.',
-        'Aku tidak akan pergi hanya karena kita melewati hari yang berat.',
-        'Senyummu, ceritamu, dan kehadiranmu adalah hal terbaik di hariku.',
-        'Pelan-pelan saja, ya. Kamu aman, kamu disayang, dan kamu tidak sendirian.'
+        'kamu pantes di cintai tanpa harus ngerasa sempurna duluuu, uciii.',
+        'hari iniii, besokkk, dan seterusnyaaa, perasaanku ke kamu bakal tetep sama hangatnyaaa.',
+        'kalo kepala kamu mulai berisikkk sama rasa ragu, inget aja aku milih uciii dengan sadarrr.',
+        'kamu bukan beban kokk sayangggg. kamu itu rumahhh yang selalu pengen aku tujuuu.',
+        'gapapaaa kalo kadang ngerasa capekkk. istirahat aja duluuu, aku tetep di samping kamuuu.',
+        'uciii jauh lebih berhargaaa daripada semua ketakutan yang ada di pikiran kamuuu.',
+        'aku sayanggg kamu bukan cuma pas kamu lagi kuattt, tapi juga pas kamu lagi rapuhhh.',
+        'kamu udah berjuang sejauh iniii, dan aku benerannn bangga bangettt sama kamuuu.',
+        'gak ada yang perlu kamu buktiin lagiii. kamu udah cukuppp banget, apa adanya.',
+        'aku gak bakal pergiii cuma karna kita lagi ngelewatin hari yang berattt.',
+        'senyum kamuuu, cerita kamuuu, sama kehadiran kamu itu hal terbaik di hari harikuuu.',
+        'pelan pelannn aja yaaa sayangggg.. kamu amannn, kamu di sayanggg, dan kamu gak sendiriannn.'
       ];
 
       /* -------------------------------------------------------
@@ -605,13 +688,13 @@
               <div class="flex items-center justify-between">
                 <span class="font-serif text-lg sm:text-xl text-amberWarm/80">${card.number}</span>
                 <span class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-amberWarm/80 bg-amberWarm/10 px-2.5 py-1 rounded-full">
-                  Ketuk
+                  pencettt
                 </span>
               </div>
               <div class="my-auto py-3">
                 <h4 class="font-serif text-2xl lg:text-[1.6rem] text-ivory leading-snug">${card.frontTitle}</h4>
               </div>
-              <div class="w-8 h-px bg-amberWarm/40"></div>
+              <div class="text-xs text-mutedText/70 font-light">buka pelan pelannn</div>
             </div>
 
             <!-- Sisi Belakang -->
@@ -707,7 +790,7 @@
       });
 
       /* -------------------------------------------------------
-         4. AUDIO PLAYER MP3: RAIM LAODE - PADA HATI YANG MANA
+         4. AUDIO PLAYER MP3: PUTAR DARI AWAL BANGET
       ------------------------------------------------------- */
       const bgMusic = document.getElementById('bg-music');
       const audioToggle = document.getElementById('audio-toggle');
@@ -715,6 +798,7 @@
       const audioLabel = document.getElementById('audio-label');
 
       let isPlaying = false;
+      let userPaused = false;
       let fadeInterval = null;
       const TARGET_VOLUME = 0.75;
 
@@ -747,11 +831,21 @@
         }
       }
 
+      function removeUnlockListeners() {
+        document.removeEventListener('pointerdown', unlockAudioOnFirstTouch);
+        document.removeEventListener('touchstart', unlockAudioOnFirstTouch);
+        document.removeEventListener('click', unlockAudioOnFirstTouch);
+        document.removeEventListener('keydown', unlockAudioOnFirstTouch);
+      }
+
       function startMusic() {
+        if (isPlaying && !bgMusic.paused) return;
+        userPaused = false;
         clearFade();
         try {
-          // Mulai dengan volume lembut lalu fade-in (di iOS Safari volume diatur oleh perangkat)
-          bgMusic.volume = 0.05;
+          if (bgMusic.currentTime === 0) {
+            bgMusic.volume = 0.05;
+          }
         } catch (_) {}
 
         const playPromise = bgMusic.play();
@@ -760,6 +854,7 @@
             .then(() => {
               isPlaying = true;
               updateAudioUI();
+              removeUnlockListeners();
 
               fadeInterval = setInterval(() => {
                 if (bgMusic.volume < TARGET_VOLUME - 0.04) {
@@ -783,17 +878,34 @@
         } else {
           isPlaying = true;
           updateAudioUI();
+          removeUnlockListeners();
         }
       }
 
       function pauseMusic() {
+        userPaused = true;
         clearFade();
         bgMusic.pause();
         isPlaying = false;
         updateAudioUI();
       }
 
-      audioToggle.addEventListener('click', () => {
+      function unlockAudioOnFirstTouch() {
+        if (!isPlaying && !userPaused) {
+          startMusic();
+        }
+      }
+
+      document.addEventListener('pointerdown', unlockAudioOnFirstTouch, { passive: true });
+      document.addEventListener('touchstart', unlockAudioOnFirstTouch, { passive: true });
+      document.addEventListener('click', unlockAudioOnFirstTouch, { passive: true });
+      document.addEventListener('keydown', unlockAudioOnFirstTouch, { passive: true });
+
+      // Langsung coba putar lagu sejak awal halaman dibuka
+      startMusic();
+
+      audioToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
         if (isPlaying) {
           pauseMusic();
         } else {
@@ -801,7 +913,6 @@
         }
       });
 
-      // Sinkronkan status UI jika audio dijeda oleh sistem/kontrol perangkat
       bgMusic.addEventListener('pause', () => {
         if (isPlaying) {
           isPlaying = false;
@@ -817,15 +928,59 @@
       });
 
       /* -------------------------------------------------------
-         5. LAYAR PEMBUKA -> MASUK KE HALAMAN UTAMA
+         5. LOADING SCREEN LOVE (0% -> 100%) & LAYAR PEMBUKA
       ------------------------------------------------------- */
+      const loadingScreen = document.getElementById('loading-screen');
+      const heartFillGroup = document.getElementById('heart-fill-group');
+      const heartLoaderSvg = document.getElementById('heart-loader-svg');
+      const loadingPercent = document.getElementById('loading-percent');
       const openingScreen = document.getElementById('opening-screen');
       const openBtn = document.getElementById('open-btn');
       const mainContent = document.getElementById('main-content');
 
+      function runHeartLoader() {
+        const duration = 2400;
+        const startTime = performance.now();
+
+        function tick(now) {
+          const elapsed = now - startTime;
+          const rawProgress = Math.min(elapsed / duration, 1);
+          const eased = rawProgress < 0.5
+            ? 4 * rawProgress * rawProgress * rawProgress
+            : 1 - Math.pow(-2 * rawProgress + 2, 3) / 2;
+
+          const percent = Math.round(eased * 100);
+          const translateY = 104 - eased * 108;
+
+          heartFillGroup.setAttribute('transform', `translate(0, ${translateY.toFixed(2)})`);
+          loadingPercent.textContent = `${percent}%`;
+
+          if (rawProgress < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            heartLoaderSvg.classList.add('heart-done');
+            setTimeout(() => {
+              loadingScreen.style.opacity = '0';
+              loadingScreen.style.pointerEvents = 'none';
+              audioToggle.classList.remove('hidden');
+              audioToggle.classList.add('inline-flex');
+
+              setTimeout(() => {
+                loadingScreen.style.display = 'none';
+              }, 700);
+            }, 520);
+          }
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      runHeartLoader();
+
       openBtn.addEventListener('click', () => {
-        // Mulai lagu MP3 langsung di dalam event click agar diizinkan Safari iOS, Chrome Android & Desktop
-        startMusic();
+        if (!isPlaying && !userPaused) {
+          startMusic();
+        }
 
         openingScreen.style.opacity = '0';
         openingScreen.style.pointerEvents = 'none';
